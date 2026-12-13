@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:provider/provider.dart";
 import "package:google_fonts/google_fonts.dart";
+
 import "services/api_service.dart";
 import "screens/splash_screen.dart";
 import "screens/login_screen.dart";
@@ -10,9 +11,7 @@ import "screens/quiz_screen.dart";
 void main() {
   runApp(
     MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => StudentProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => StudentProvider())],
       child: const VidyaAIApp(),
     ),
   );
@@ -35,10 +34,10 @@ class VidyaAIApp extends StatelessWidget {
       ),
       initialRoute: "/",
       routes: {
-        "/":       (_) => const SplashScreen(),
-        "/login":  (_) => const LoginScreen(),
-        "/home":   (_) => const HomeScreen(),
-        "/quiz":   (_) => const QuizScreen(),
+        "/": (_) => const SplashScreen(),
+        "/login": (_) => const LoginScreen(),
+        "/home": (_) => const HomeScreen(),
+        "/quiz": (_) => const QuizScreen(),
       },
     );
   }

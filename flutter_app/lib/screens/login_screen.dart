@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:provider/provider.dart";
+
 import "../services/api_service.dart";
 
 class LoginScreen extends StatefulWidget {
@@ -10,11 +11,11 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _nameCtrl = TextEditingController();
-  final _pwCtrl   = TextEditingController();
+  final _pwCtrl = TextEditingController();
   bool _loading = false;
-  String _lang  = "hindi";
-  int    _class = 6;
-  bool   _isRegister = false;
+  String _lang = "hindi";
+  int _class = 6;
+  bool _isRegister = false;
 
   void _submit() async {
     if (_nameCtrl.text.isEmpty || _pwCtrl.text.isEmpty) return;
@@ -22,7 +23,11 @@ class _LoginScreenState extends State<LoginScreen> {
     Map<String, dynamic>? data;
     if (_isRegister) {
       data = await ApiService.register(
-          _nameCtrl.text, _lang, _class, _pwCtrl.text);
+        _nameCtrl.text,
+        _lang,
+        _class,
+        _pwCtrl.text,
+      );
     } else {
       data = await ApiService.login(_nameCtrl.text, _pwCtrl.text);
     }
@@ -32,8 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
       context.read<StudentProvider>().setStudent(data);
       Navigator.pushReplacementNamed(context, "/home");
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Invalid credentials!")));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text("Invalid credentials!")));
     }
   }
 
@@ -49,9 +54,14 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               const Icon(Icons.school, size: 72, color: Color(0xFF1A73E8)),
               const SizedBox(height: 16),
-              const Text("VidyaAI",
-                  style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold,
-                      color: Colors.white)),
+              const Text(
+                "VidyaAI",
+                style: TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
               const SizedBox(height: 40),
               TextField(
                 controller: _nameCtrl,
@@ -72,10 +82,26 @@ class _LoginScreenState extends State<LoginScreen> {
                   dropdownColor: const Color(0xFF1A2A3A),
                   style: const TextStyle(color: Colors.white),
                   decoration: _inputDeco("Language", Icons.language),
-                  items: ["hindi","bengali","tamil","telugu","marathi","kannada","english"]
-                      .map((l) => DropdownMenuItem(value: l,
-                          child: Text(l, style: const TextStyle(color: Colors.white))))
-                      .toList(),
+                  items:
+                      [
+                            "hindi",
+                            "bengali",
+                            "tamil",
+                            "telugu",
+                            "marathi",
+                            "kannada",
+                            "english",
+                          ]
+                          .map(
+                            (l) => DropdownMenuItem(
+                              value: l,
+                              child: Text(
+                                l,
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                            ),
+                          )
+                          .toList(),
                   onChanged: (v) => setState(() => _lang = v!),
                 ),
                 const SizedBox(height: 16),
@@ -85,36 +111,52 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: const TextStyle(color: Colors.white),
                   decoration: _inputDeco("Class", Icons.class_),
                   items: List.generate(5, (i) => i + 6)
-                      .map((c) => DropdownMenuItem(value: c,
-                          child: Text("Class $c",
-                              style: const TextStyle(color: Colors.white))))
+                      .map(
+                        (c) => DropdownMenuItem(
+                          value: c,
+                          child: Text(
+                            "Class $c",
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      )
                       .toList(),
                   onChanged: (v) => setState(() => _class = v!),
                 ),
               ],
               const SizedBox(height: 32),
               SizedBox(
-                width: double.infinity, height: 54,
+                width: double.infinity,
+                height: 54,
                 child: ElevatedButton(
                   onPressed: _loading ? null : _submit,
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1A73E8),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14))),
+                    backgroundColor: const Color(0xFF1A73E8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
                   child: _loading
                       ? const CircularProgressIndicator(color: Colors.white)
-                      : Text(_isRegister ? "Register" : "Login",
-                          style: const TextStyle(fontSize: 18,
-                              color: Colors.white, fontWeight: FontWeight.bold)),
+                      : Text(
+                          _isRegister ? "Register" : "Login",
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 16),
               TextButton(
                 onPressed: () => setState(() => _isRegister = !_isRegister),
-                child: Text(_isRegister
-                    ? "Already have account? Login"
-                    : "New student? Register here",
-                    style: const TextStyle(color: Color(0xFFBBDEFB))),
+                child: Text(
+                  _isRegister
+                      ? "Already have account? Login"
+                      : "New student? Register here",
+                  style: const TextStyle(color: Color(0xFFBBDEFB)),
+                ),
               ),
             ],
           ),
@@ -124,10 +166,14 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   InputDecoration _inputDeco(String hint, IconData icon) => InputDecoration(
-    hintText: hint, hintStyle: const TextStyle(color: Colors.grey),
+    hintText: hint,
+    hintStyle: const TextStyle(color: Colors.grey),
     prefixIcon: Icon(icon, color: const Color(0xFF1A73E8)),
-    filled: true, fillColor: const Color(0xFF1A2A3A),
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none),
+    filled: true,
+    fillColor: const Color(0xFF1A2A3A),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide.none,
+    ),
   );
 }
